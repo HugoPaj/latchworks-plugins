@@ -1,0 +1,34 @@
+{
+  "name": "latchworks",
+  "description": "The official Latchworks plug-ins, reviewed by the Latchworks maintainers.",
+  "owner": "HugoPaj",
+  "plugins": [
+    {
+      "id": "sky130",
+      "git": "https://github.com/HugoPaj/latchworks",
+      "path": "pdks/sky130",
+      "commit": "7c57aea1c9b0c406df200084d99aa7e8a349c09e"
+    },
+    {
+      "id": "gf180mcu",
+      "git": "https://github.com/HugoPaj/latchworks",
+      "path": "pdks/gf180mcu",
+      "commit": "7c57aea1c9b0c406df200084d99aa7e8a349c09e"
+    },
+    {
+      "id": "ihp-sg13g2",
+      "git": "https://github.com/HugoPaj/latchworks",
+      "path": "pdks/ihp-sg13g2",
+      "commit": "7c57aea1c9b0c406df200084d99aa7e8a349c09e"
+    },
+    {
+      "id": "xyce",
+      "path": "plugins/xyce",
+      "provides": {
+        "tools": [
+          "xyce"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "format": "latchworks.marketplace/0",
+  "name": "latchworks",
+  "description": "The official Latchworks plug-ins, reviewed by the Latchworks maintainers.",
+  "owner": "HugoPaj",
+  "plugins": [
+    {
+      "id": "sky130",
+      "version": "2026.11.20-4",
+      "name": "SkyWater SKY130",
+      "description": "SkyWater's open 130 nm process: models, devices, layout rules and the sign-off decks of open_pdks.",
+      "publisher": "Latchworks",
+      "license": "Apache-2.0",
+      "source": {
+        "git": "https://github.com/HugoPaj/latchworks",
+        "commit": "7c57aea1c9b0c406df200084d99aa7e8a349c09e",
+        "path": "pdks/sky130"
+      },
+      "sha256": "ae36387b64c824ce3db59e1d228c8a6e3cfa7b9eb0212668bcd9981c0823dc23",
+      "provides": {
+        "pdks": [
+          "sky130"
+        ]
+      },
+      "requires": {
+        "latchworks": ">=0.3.24",
+        "api": 1
+      }
+    },
+    {
+      "id": "gf180mcu",
+      "version": "2026.11.17",
+      "name": "GlobalFoundries GF180MCU",
+      "description": "GlobalFoundries' open 180 nm MCU process: models, devices, layout rules and the sign-off decks.",
+      "publisher": "Latchworks",
+      "license": "Apache-2.0",
+      "source": {
+        "git": "https://github.com/HugoPaj/latchworks",
+        "commit": "7c57aea1c9b0c406df200084d99aa7e8a349c09e",
+        "path": "pdks/gf180mcu"
+      },
+      "sha256": "fdf7f3b7a172294a145ff6f7fd88d2cf21c1e04477774c429c90070c7b545466",
+      "provides": {
+        "pdks": [
+          "gf180mcu"
+        ]
+      },
+      "requires": {
+        "latchworks": ">=0.3.24",
+        "api": 1
+      }
+    },
+    {
+      "id": "ihp-sg13g2",
+      "version": "0.4.0-2",
+      "name": "IHP SG13G2",
+      "description": "IHP's open 130 nm SiGe BiCMOS process: models, devices, layout rules and the sign-off decks.",
+      "publisher": "Latchworks",
+      "license": "Apache-2.0",
+      "source": {
+        "git": "https://github.com/HugoPaj/latchworks",
+        "commit": "7c57aea1c9b0c406df200084d99aa7e8a349c09e",
+        "path": "pdks/ihp-sg13g2"
+      },
+      "sha256": "f7afd76e3d1ea8e9f5f5dbbfbd3fd1e1e6ff4ab839d5dd8e72fc8a928a9223b3",
+      "provides": {
+        "pdks": [
+          "ihp-sg13g2"
+        ]
+      },
+      "requires": {
+        "latchworks": ">=0.3.24",
+        "api": 1
+      }
+    },
+    {
+      "id": "xyce",
+      "version": "7.9.0",
+      "name": "Xyce",
+      "description": "Sandia's SPICE engine, serial build: harmonic balance (single- and multi-tone, oscillator) and .LIN S-parameters as an engine choice (Simulate → Analyses → Advanced → Engine).",
+      "publisher": "Latchworks (built from Sandia's Xyce)",
+      "license": "GPL-3.0-or-later",
+      "source": {
+        "path": "plugins/xyce"
+      },
+      "sha256": "325bc288c790067e33b34cafcf27b630c3b573e7a7bfb56cca94bcd4fea309e8",
+      "provides": {
+        "tools": [
+          "xyce"
+        ]
+      },
+      "requires": {
+        "latchworks": ">=0.3.24",
+        "api": 1
+      }
+    }
+  ]
+}

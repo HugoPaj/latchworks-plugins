@@ -1,0 +1,67 @@
+# Every pull request: marketplace.json is what sources.json pins, every plug-in passes
+# `latchworks cli plugin check` and `plugin test`, and installs from this marketplace as a user
+# would install it.
+name: Check plug-ins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: index
+      # The CLI that reads plug-ins (Node 24 runs its TypeScript directly; it has no dependencies).
+      - uses: actions/checkout@v4
+        with:
+          repository: HugoPaj/latchworks
+          path: latchworks
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: marketplace.json is what sources.json pins
+        run: node index/scripts/pin.mjs --check
+
+      - name: plugin check and plugin test
+        run: |
+          set -u
+          failed=0
+          for id in $(node -e 'for (const e of require("./index/sources.json").plugins) console.log(e.id)'); do
+            dir="$RUNNER_TEMP/plugins/$id"
+            node index/scripts/pin.mjs --fetch "$id" "$dir"
+            code=$?
+            if [ "$code" = 3 ]; then echo "::warning::$id is not pinned yet, so it is not in marketplace.json."; continue; fi
+            if [ "$code" != 0 ]; then echo "::error::$id could not be fetched at its pin."; failed=1; continue; fi
+            echo "::group::plugin check $id"
+            node latchworks/tools/cli.ts plugin check "$dir" || { echo "::error::$id fails plugin check."; failed=1; }
+            echo "::endgroup::"
+            echo "::group::plugin test $id"
+            # Without ngspice and the PDK's models here the test lays out every device and runs the
+            # built-in DRC and LVS; it says what it skipped.
+            node latchworks/tools/cli.ts plugin test "$dir" || { echo "::error::$id fails plugin test."; failed=1; }
+            echo "::endgroup::"
+          done
+          exit $failed
+
+      - name: Every plug-in installs from this marketplace
+        env:
+          LATCHWORKS_PLUGINS: ${{ runner.temp }}/home
+        run: |
+          set -eu
+          mkdir -p "$LATCHWORKS_PLUGINS"
+          echo '{"marketplaces":[]}' > "$LATCHWORKS_PLUGINS/marketplaces.json"
+          node latchworks/tools/cli.ts plugins add-marketplace "$GITHUB_WORKSPACE/index"
+          for id in $(node -e 'for (const e of require("./index/marketplace.json").plugins) console.log(e.id)'); do
+            node latchworks/tools/cli.ts plugins install "$id"
+          done
+          node latchworks/tools/cli.ts plugins list --offline

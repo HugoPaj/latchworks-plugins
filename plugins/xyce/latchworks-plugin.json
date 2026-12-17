@@ -1,0 +1,29 @@
+{
+  "format": "latchworks.plugin/0",
+  "id": "xyce",
+  "name": "Xyce",
+  "version": "7.9.0",
+  "publisher": "Latchworks (built from Sandia's Xyce)",
+  "license": "GPL-3.0-or-later",
+  "description": "Sandia's SPICE engine, serial build: harmonic balance (single- and multi-tone, oscillator) and .LIN S-parameters as an engine choice (Simulate → Analyses → Advanced → Engine).",
+  "homepage": "https://xyce.sandia.gov",
+  "requires": {
+    "latchworks": ">=0.3.24",
+    "api": 1
+  },
+  "provides": {
+    "tools": ["xyce/tool.json"]
+  },
+  "archives": {
+    "linux-x64": {
+      "url": "https://github.com/HugoPaj/latchworks/releases/download/addons-v1/xyce-linux-x64.tar.gz",
+      "sha256": "00a07f8e37a61ae67f96759707ef2f64ef584b51b5ebb5d3e73cead9824705e0",
+      "size": 30931697
+    },
+    "darwin-arm64": {
+      "url": "https://github.com/HugoPaj/latchworks/releases/download/addons-v1/xyce-darwin-arm64.tar.gz",
+      "sha256": "73bafc1afc484f80e2b60db809260e34e31608952ae06cf47570823ba5a4cb9b",
+      "size": 25338780
+    }
+  }
+}
